@@ -46,7 +46,7 @@ jobs:
       - name: Install security scanners
         run: |
           python -m pip install --upgrade pip
-          pip install bandit pip-audit
+          pip install bandit==1.9.4 pip-audit==2.10.1
 
       - name: Static security scan (Bandit)
         run: bandit -r bot.py telbot -ll -q
