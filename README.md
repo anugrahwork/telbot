@@ -111,10 +111,24 @@ telbot/
 Message [@BotFather](https://t.me/BotFather) on Telegram, send `/newbot`, and copy your `BOT_TOKEN`.
 
 ### 2. Install & Configure
+
+For a fixed, tested version, download the [latest release](https://github.com/anugrahwork/telbot/releases/latest) or clone the stable tag:
+
+```bash
+git clone --branch v1.0.0 --depth 1 https://github.com/anugrahwork/telbot.git
+cd telbot
+```
+
+To follow development instead, use the `main` branch:
+
 ```bash
 git clone https://github.com/anugrahwork/telbot.git
 cd telbot
+```
 
+Then create the environment and install the pinned dependencies:
+
+```bash
 python -m venv .venv
 # Windows PowerShell:
 .venv\Scripts\Activate.ps1
@@ -214,7 +228,7 @@ create table if not exists public.telbot_memory (
 ## Troubleshooting
 
 - **Install fails or pulls unexpected versions:** install with the constraints file, `pip install -r requirements.txt -c constraints.txt`. Without it, pip installs the newest release of each package.
-- **Tests error with `Invalid timeout`:** update to the latest `main`. This was an `openai` 3.x incompatibility, fixed in `telbot/services/llm.py`.
+- **Tests error with `Invalid timeout`:** update to `v1.0.0` or later. This was an `openai` 3.x incompatibility, fixed in `telbot/services/llm.py`.
 - **Slow or hanging AI replies:** lower `AI_TIMEOUT_SECONDS` in `.env` (default 25, minimum 3).
 - **Docker health check failing:** check the container logs with `docker compose logs bot`, and confirm `BOT_TOKEN` and `AI_API_KEY` are set in `.env`.
 - **Nobody is an admin:** `ADMIN_USERS` empty means no admin rights. Add your numeric ID from `/id`.

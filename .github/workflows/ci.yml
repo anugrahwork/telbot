@@ -25,6 +25,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -c constraints.txt
 
+      - name: Verify dependency consistency
+        run: python -m pip check
+
       - name: Bytecode compile check
         run: python -m compileall -q bot.py telbot tests
 
@@ -66,3 +69,6 @@ jobs:
 
       - name: Smoke test container healthcheck
         run: docker run --rm telbot:ci python -m telbot.healthcheck
+
+      - name: Run test suite inside the container
+        run: docker run --rm -v "$PWD/tests:/app/tests:ro" -w /app telbot:ci python -m unittest discover -s tests -v
