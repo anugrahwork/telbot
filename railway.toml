@@ -1,5 +1,8 @@
 [build]
 builder = "NIXPACKS"
+# Nixpacks would otherwise run a bare `pip install -r requirements.txt`, which
+# ignores constraints.txt and installs the newest release of every package.
+buildCommand = "pip install --no-cache-dir -r requirements.txt -c constraints.txt"
 
 [deploy]
 startCommand = "python bot.py"

@@ -53,3 +53,16 @@ jobs:
 
       - name: Dependency vulnerability audit (pip-audit)
         run: pip-audit -r requirements.txt
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build container image
+        run: docker build -t telbot:ci .
+
+      - name: Smoke test container healthcheck
+        run: docker run --rm telbot:ci python -m telbot.healthcheck
