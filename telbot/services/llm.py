@@ -25,7 +25,7 @@ class LLMRouter:
     def __init__(self, settings: Settings, *, retry_delay_seconds: float = 2.0) -> None:
         self.settings = settings
         self.retry_delay_seconds = max(0.0, float(retry_delay_seconds))
-        timeout = httpx.Timeout(settings.ai_timeout_seconds, connect=6.0)
+        timeout = settings.ai_timeout_seconds
 
         self.primary_client = AsyncOpenAI(
             api_key=settings.ai_api_key or "unset",
