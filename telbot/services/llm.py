@@ -27,21 +27,31 @@ class LLMRouter:
         self.retry_delay_seconds = max(0.0, float(retry_delay_seconds))
         timeout = settings.ai_timeout_seconds
 
-        self.primary_client = AsyncOpenAI(
-            api_key=settings.ai_api_key or "unset",
-            base_url=settings.ai_base_url,
-            max_retries=0,
-            timeout=timeout,
+        self.primary_client = self._build_client(
+            settings.ai_api_key or "unset",
+            settings.ai_base_url,
+            timeout,
         )
 
         self.fallback_client: AsyncOpenAI | None = None
         if settings.fallback_ai_api_key:
-            self.fallback_client = AsyncOpenAI(
-                api_key=settings.fallback_ai_api_key,
-                base_url=settings.fallback_ai_base_url or settings.ai_base_url,
-                max_retries=0,
-                timeout=timeout,
+            self.fallback_client = self._build_client(
+                settings.fallback_ai_api_key,
+                settings.fallback_ai_base_url or settings.ai_base_url,
+                timeout,
             )
+
+    @staticmethod
+    def _build_client(api_key: str, base_url: str, timeout: float) -> AsyncOpenAI:
+        """Create the async client, still usable if the SDK refuses a plain timeout."""
+        try:
+            return AsyncOpenAI(api_key=api_key, base_url=base_url, max_retries=0, timeout=timeout)
+        except TypeError:
+            logger.warning(
+                "AI SDK rejected timeout=%r; using its default timeout instead of failing to start",
+                timeout,
+            )
+            return AsyncOpenAI(api_key=api_key, base_url=base_url, max_retries=0)
 
         self.retired_models: set[tuple[str, str]] = set()
         self.provider_cooldown_until: dict[str, float] = {}
