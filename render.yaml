@@ -3,7 +3,7 @@ services:
     name: telbot
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt -c constraints.txt
     startCommand: python bot.py
     healthCheckPath: /health
     envVars:

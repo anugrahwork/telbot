@@ -1,0 +1,10 @@
+# Known-good versions of the packages in requirements.txt.
+# Install with: pip install -r requirements.txt -c constraints.txt
+# Update deliberately: bump a version here only after CI passes with it.
+python-telegram-bot==22.8
+openai==3.63.0
+python-dotenv==1.2.4
+httpx==0.29.0
+pypdf==7.2.0
+fpdf2==2.9.0
+Pillow==13.0.0
