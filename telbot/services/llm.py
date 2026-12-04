@@ -41,6 +41,10 @@ class LLMRouter:
                 timeout,
             )
 
+        self.retired_models: set[tuple[str, str]] = set()
+        self.provider_cooldown_until: dict[str, float] = {}
+        self.model_cooldown_until: dict[tuple[str, str], float] = {}
+
     @staticmethod
     def _build_client(api_key: str, base_url: str, timeout: float) -> AsyncOpenAI:
         """Create the async client, still usable if the SDK refuses a plain timeout."""
@@ -52,10 +56,6 @@ class LLMRouter:
                 timeout,
             )
             return AsyncOpenAI(api_key=api_key, base_url=base_url, max_retries=0)
-
-        self.retired_models: set[tuple[str, str]] = set()
-        self.provider_cooldown_until: dict[str, float] = {}
-        self.model_cooldown_until: dict[tuple[str, str], float] = {}
 
     async def aclose(self) -> None:
         for client in (self.primary_client, self.fallback_client):
