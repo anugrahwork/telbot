@@ -121,8 +121,7 @@ python -m venv .venv
 # macOS / Linux:
 # source .venv/bin/activate
 
-pip install -r requirements.txt
-cp .env.example .env
+pip install -r requirements.txt -c constraints.txt
 ```
 
 Edit `.env` and fill in at minimum:
@@ -190,7 +189,7 @@ Runs as non-root `botuser`, includes `fonts-dejavu-core` for table PNG rendering
 
 1. Push this repo (without `.env` or `data/`) to GitHub.
 2. In [Render](https://render.com), create a **Blueprint** (uses `render.yaml`) or **Web Service**:
-   - **Build Command:** `pip install -r requirements.txt`
+   - **Build Command:** `pip install -r requirements.txt -c constraints.txt`
    - **Start Command:** `python bot.py`
    - **Health Check Path:** `/health`
 3. Set `BOT_TOKEN`, `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, and `ADMIN_USERS` in Render **Environment Variables**.
@@ -209,6 +208,16 @@ create table if not exists public.telbot_memory (
   updated_at timestamptz not null default now()
 );
 ```
+
+---
+
+## Troubleshooting
+
+- **Install fails or pulls unexpected versions:** install with the constraints file, `pip install -r requirements.txt -c constraints.txt`. Without it, pip installs the newest release of each package.
+- **Tests error with `Invalid timeout`:** update to the latest `main`. This was an `openai` 3.x incompatibility, fixed in `telbot/services/llm.py`.
+- **Slow or hanging AI replies:** lower `AI_TIMEOUT_SECONDS` in `.env` (default 25, minimum 3).
+- **Docker health check failing:** check the container logs with `docker compose logs bot`, and confirm `BOT_TOKEN` and `AI_API_KEY` are set in `.env`.
+- **Nobody is an admin:** `ADMIN_USERS` empty means no admin rights. Add your numeric ID from `/id`.
 
 ---
 

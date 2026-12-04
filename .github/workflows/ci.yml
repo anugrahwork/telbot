@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt -c constraints.txt
 
       - name: Bytecode compile check
         run: python -m compileall -q bot.py telbot tests
@@ -46,10 +46,23 @@ jobs:
       - name: Install security scanners
         run: |
           python -m pip install --upgrade pip
-          pip install bandit pip-audit
+          pip install bandit==1.9.4 pip-audit==2.10.1
 
       - name: Static security scan (Bandit)
         run: bandit -r bot.py telbot -ll -q
 
       - name: Dependency vulnerability audit (pip-audit)
         run: pip-audit -r requirements.txt
+
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build container image
+        run: docker build -t telbot:ci .
+
+      - name: Smoke test container healthcheck
+        run: docker run --rm telbot:ci python -m telbot.healthcheck
