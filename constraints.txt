@@ -2,7 +2,7 @@
 # Install with: pip install -r requirements.txt -c constraints.txt
 # Update deliberately: bump a version here only after CI passes with it.
 python-telegram-bot==22.8
-openai==3.63.0
+openai==3.65.0
 python-dotenv==1.2.4
 httpx==0.28.1
 pypdf==7.2.0
