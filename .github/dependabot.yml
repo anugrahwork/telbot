@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # python-telegram-bot 22.8 requires httpx<0.29.
+      # Remove this once python-telegram-bot allows httpx 0.29+.
+      - dependency-name: "httpx"
+        versions: [">= 0.29.0"]
 
   - package-ecosystem: "docker"
     directory: "/"
