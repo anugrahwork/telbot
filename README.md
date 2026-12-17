@@ -1,4 +1,4 @@
-# Telbot — Open-Access Community Telegram AI Bot
+# Telbot an Open Access Community Telegram AI Bot
 
 [![Telbot CI](https://github.com/anugrahwork/telbot/actions/workflows/ci.yml/badge.svg)](https://github.com/anugrahwork/telbot/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -6,7 +6,7 @@
 [![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![OpenAI Compatible](https://img.shields.io/badge/LLM-OpenAI%20Compatible-412991)](.env.example)
 
-**Telbot** is a clean, Telegram AI assistant designed specifically for public communities and self hosters. Clone the repo, drop in your `@BotFather` `BOT_TOKEN` and any OpenAI-compatible API key, and launch locally in seconds or deploy straight to **Docker**, **Render**, or **Railway**.
+**Telbot** is a clean, Telegram AI assistant designed specifically for public communities and self hosters. Clone the repo, drop in your `@BotFather` `BOT_TOKEN` and any OpenAI compatible API key, and launch locally in seconds or deploy straight to **Docker**, **Render**, or **Railway**.
 
 
 ---
@@ -49,19 +49,19 @@
 ## Why Telbot?
 
 - **Built for Untrusted Public Communities:**
-  - **Per-User Rate Limits & Concurrency Guards:** `3` burst / `10s`, `6/min` per user, `20/min` shared group limit, and 1 active request per user lock.
+  - **Per User Rate Limits & Concurrency Guards:** `3` burst / `10s`, `6/min` per user, `20/min` shared group limit, and 1 active request per user lock.
   - **UTC Daily Quotas:** Persisted caps (`50` messages, `15` searches, `5` images, `10` files/day by default) keep API spend predictable.
-  - **Fail-Closed Admin Access:** Empty `ADMIN_USERS` grants **zero** admin privileges until you explicitly add your Telegram User ID.
+  - **Fail Closed Admin Access:** Empty `ADMIN_USERS` grants **zero** admin privileges until you explicitly add your Telegram User ID.
   - **Polite Group Etiquette:** Defaults to `GROUP_TRIGGER_MODE=mention_or_reply` (responds only on `@mention`, reply-to-bot, `/ask`, or `/search`) with Forum Topic thread isolation.
 - **Hardened Against Abuse & Prompt Injection:**
   - DNS + IPv4/IPv6 + IPv4-mapped IPv6 SSRF guard with redirect validation.
-  - Per-request random-nonced `<untrusted_data_xxxxxxxx>` prompt wrappers.
+  - Per-request random nonced `<untrusted_data_xxxxxxxx>` prompt wrappers.
   - Resource-bounded AST math evaluator, zip-bomb/XXE-safe `.docx` parser, and sanitized downloadable filenames.
 - **Rich Telegram Experience:**
   - **Smart Hybrid Tables:** Compact Markdown tables render inline as aligned Unicode `<pre>` blocks; wide tables render automatically as crisp styled PNG images.
-  - **Paywall-Skipping Live Search:** Works out of the box with DuckDuckGo + Crossref Open-Access (and upgrades automatically with `TAVILY_API_KEY`), filtering paywalls and verifying cited links before replying.
+  - **Paywall Skipping Live Search:** Works out of the box with DuckDuckGo + Crossref Open-Access, filtering paywalls and verifying cited links before replying.
   - **Vision, Docs & Export:** OpenAI-compatible Vision (`VISION_MODEL`) + optional Cloudflare / OCR.space, PDF/DOCX/code reading, and styled `.pdf` / `.docx` / code file generation with charts.
-- **Zero-Config Persistence:** Built-in WAL-mode SQLite (`data/bot.db`) with automatic idle data retention (`30` days), plus optional Supabase cloud sync.
+- **Zero Config Persistence:** Built in WAL mode SQLite (`data/bot.db`) with automatic idle data retention (`30` days), plus optional Supabase cloud sync.
 
 ---
 
@@ -75,7 +75,7 @@
 | **DeepSeek** | `https://api.deepseek.com/v1` | `deepseek-chat` |
 | **Local Ollama** | `http://host.docker.internal:11434/v1` | `llama3.2` (`AI_API_KEY=ollama`) |
 
-> **Built-in Multi-Model Failover:** Configure comma-separated model lists in `AI_MODEL` and `FALLBACK_AI_MODEL` (for example, `AI_MODEL=model-1,model-2`) with per-model `429` cooldowns and automatic transient retry so free or rate-limited APIs fail over seamlessly.
+> **Built in Multi Model Failover:** Configure comma-separated model lists in `AI_MODEL` and `FALLBACK_AI_MODEL` (for example, `AI_MODEL=model-1,model-2`) with per-model `429` cooldowns and automatic transient retry so free or rate-limited APIs fail over seamlessly.
 
 ---
 
