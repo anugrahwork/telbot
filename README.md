@@ -6,9 +6,8 @@
 [![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
 [![OpenAI Compatible](https://img.shields.io/badge/LLM-OpenAI%20Compatible-412991)](.env.example)
 
-**Telbot** is a clean, security-hardened Telegram AI assistant designed specifically for public communities and self-hosters. Clone the repo, drop in your `@BotFather` `BOT_TOKEN` and any OpenAI-compatible API key, and launch locally in seconds or deploy straight to **Docker**, **Render**, or **Railway**.
+**Telbot** is a clean, Telegram AI assistant designed specifically for public communities and self hosters. Clone the repo, drop in your `@BotFather` `BOT_TOKEN` and any OpenAI-compatible API key, and launch locally in seconds or deploy straight to **Docker**, **Render**, or **Railway**.
 
-> **Zero lock-in, zero hardcoded secrets, public-safety defaults built in.**
 
 ---
 
