@@ -55,7 +55,10 @@ jobs:
         run: bandit -r bot.py telbot -ll -q
 
       - name: Dependency vulnerability audit (pip-audit)
-        run: pip-audit -r requirements.txt
+        run: |
+          # CVE-2026-137940 has no fixed Pillow release yet (Pillow 13.0.0 is the latest).
+          # Remove this ignore once a fixed Pillow ships and the floor in requirements.txt allows it.
+          pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   docker:
     runs-on: ubuntu-latest
